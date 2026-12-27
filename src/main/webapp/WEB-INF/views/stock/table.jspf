@@ -1,0 +1,18 @@
+<%-- Needs "page" of BatchRow, "canSeeCosts" and "canAdjust". --%>
+<div class="table-wrap"><table class="table cards">
+  <thead><tr><th>Product</th><th>Batch</th><th>Warehouse</th><th>Expiry</th><th class="right">On hand</th><th class="right">Reserved</th><th class="right">Available</th><c:if test="${canSeeCosts}"><th class="right">Unit cost</th></c:if><c:if test="${canAdjust}"><th></th></c:if></tr></thead>
+  <tbody><c:forEach items="${page.items()}" var="b"><tr>
+    <td class="main-cell"><a href="<c:url value='/products/${b.productId()}'/>"><c:out value="${b.productName()}"/></a><span class="sub"><c:out value="${b.sku()}"/></span></td>
+    <td data-label="Batch"><span class="batch-no"><c:out value="${b.batchNo()}"/></span></td>
+    <td data-label="Warehouse"><c:out value="${b.warehouse()}"/></td>
+    <td data-label="Expiry"><div><t:fresh batch="${b}"/></div></td>
+    <td data-label="On hand" class="right">${b.onHand()}</td>
+    <td data-label="Reserved" class="right">${b.reserved()}</td>
+    <td data-label="Available" class="right"><strong>${b.available()}</strong></td>
+    <c:if test="${canSeeCosts}"><td data-label="Unit cost" class="right">${f:money(b.unitCost())}</td></c:if>
+    <c:if test="${canAdjust}"><td class="right"><c:choose>
+      <c:when test="${b.daysLeft() <= 0 and b.available() > 0}"><a class="button small-button danger" href="<c:url value='/stock/adjust?type=WRITE_OFF&batchId=${b.id()}'/>">Write off</a></c:when>
+      <c:otherwise><a class="button small-button" href="<c:url value='/stock/adjust?batchId=${b.id()}'/>">Adjust</a></c:otherwise>
+    </c:choose></td></c:if>
+  </tr></c:forEach></tbody>
+</table></div>

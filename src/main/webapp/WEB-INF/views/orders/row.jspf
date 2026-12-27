@@ -1,0 +1,15 @@
+<%-- One product row. Needs "i" (row number) and "products". --%>
+<div class="row order-row" data-row>
+  <div class="field span">
+    <form:label path="lines[${i}].productId">Product</form:label>
+    <form:select path="lines[${i}].productId" cssClass="input" cssErrorClass="input invalid">
+      <form:option value="">Choose a product</form:option>
+      <c:forEach items="${products}" var="p"><form:option value="${p.id()}" data-price="${p.price()}" data-stock="${p.stock()}"><c:out value="${p.name()} · ${p.sku()}"/></form:option></c:forEach>
+    </form:select>
+    <span class="hint stock-hint" data-stock-hint></span>
+    <form:errors path="lines[${i}].productId" cssClass="field-error"/>
+  </div>
+  <t:input path="lines[${i}].quantity" label="Quantity" type="number" min="1" mark="quantity"/>
+  <div class="row-value num" data-row-value></div>
+  <button class="icon-button" type="button" data-remove-row><t:icon name="trash"/><span class="sr-only">Remove this product</span></button>
+</div>

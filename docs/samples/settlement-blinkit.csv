@@ -1,0 +1,4 @@
+external_order_no,return_no,line_type,gross,fees,net
+BLK-1001,,SALE,500.00,75.00,425.00
+BLK-1002,,SALE,300.00,45.00,250.00
+BLK-1001,RET-1,REFUND,-500.00,-75.00,-425.00

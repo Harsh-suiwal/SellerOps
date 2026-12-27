@@ -1,0 +1,18 @@
+<%-- Used by the dashboard and the order list. Needs "latest": a list of OrderRow. --%>
+<div class="table-wrap">
+  <table class="table cards">
+    <thead><tr><th>Order</th><th>Status</th><th>Placed</th><th>Warehouse</th><th class="right">Units</th><th class="right">Total</th></tr></thead>
+    <tbody>
+      <c:forEach items="${latest}" var="order">
+        <tr>
+          <td class="main-cell"><a href="<c:url value='/orders/${order.id()}'/>"><c:out value="${order.externalOrderNo()}"/></a><span class="sub">${f:label(order.channel())}</span></td>
+          <td data-label="Status"><t:badge value="${order.status()}"/></td>
+          <td data-label="Placed" class="nowrap">${f:dateTime(order.placedAt())}</td>
+          <td data-label="Warehouse"><c:out value="${order.warehouse()}"/></td>
+          <td data-label="Units" class="right">${f:number(order.units())}</td>
+          <td data-label="Total" class="right">${f:money(order.total())}</td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+</div>
